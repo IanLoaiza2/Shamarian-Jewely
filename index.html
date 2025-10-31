@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shamarian — Joyería de lujo</title>
+  <meta name="description" content="Shamarian — Joyas exclusivas: relojes de oro, diamantes, anillos y piezas de autor." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050607;
+      --card:#0b0d0f;
+      --muted:#9aa6b2;
+      --gold:#c9a84a;
+      --gold-2:#d6b84f;
+      --accent:#0b6fd1;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#e9eef3;background:linear-gradient(180deg,#020203 0%, #071014 60%);}
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;background:linear-gradient(180deg, rgba(5,6,7,0.85), rgba(5,6,7,0.6));backdrop-filter: blur(6px);z-index:60;padding:14px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:flex;align-items:center;justify-content:center;font-family:Playfair Display;color:#081217;font-size:24px;font-weight:700;box-shadow:0 10px 30px rgba(214,184,79,0.12)}
+    .brand h1{margin:0;font-family:Playfair Display;font-size:20px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);transition:all .18s}
+    nav a:hover{color:white;transform:translateY(-3px)}
+    .header-actions{display:flex;gap:10px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#071217;border:none;padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:700;box-shadow:0 12px 30px rgba(201,168,74,0.12)}
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;margin-top:22px;align-items:center}
+    .hero-left{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:28px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.6);position:relative;overflow:hidden}
+    .kicker{color:var(--gold);font-weight:700;letter-spacing:1px;margin-bottom:10px}
+    .hero-left h2{font-family:Playfair Display;font-size:40px;margin:6px 0 12px}
+    .hero-left p{color:var(--muted);line-height:1.6}
+    .hero-cta{display:flex;gap:12px;margin-top:18px}
+    .hero-stats{display:flex;gap:18px;margin-top:22px}
+    .stat{background:var(--glass);padding:12px;border-radius:12px;text-align:center;min-width:120px}
+    .stat b{display:block;font-size:18px;color:var(--gold)}
+    .hero-right{border-radius:18px;padding:18px;background:linear-gradient(135deg, rgba(11,111,209,0.06), rgba(201,168,74,0.03));box-shadow:0 25px 60px rgba(11,111,209,0.04);display:flex;flex-direction:column;gap:12px;align-items:center}
+    .featured-img{width:380px;height:380px;border-radius:12px;background:linear-gradient(180deg,#06111b,#08141a);display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(3,10,20,0.6);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+    .featured-img:hover{transform:rotateY(8deg) rotateX(3deg) translateY(-6px)}
+    .tagline{color:var(--muted);font-size:13px}
+    /* products */
+    .section{margin-top:36px}
+    .controls{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+    .search{flex:1;background:var(--glass);padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);color:inherit}
+    .filters{display:flex;gap:8px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted)}
+    .chip.active{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#071217;border:none}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{background:linear-gradient(180deg,var(--card), #071014);padding:12px;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 15px 40px rgba(0,0,0,0.6);transition:transform .26s,box-shadow .26s}
+    .product:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(0,0,0,0.72)}
+    .p-thumb{height:220px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07121a,#0a1a23)}
+    .p-thumb img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .5s}
+    .product:hover .p-thumb img{transform:scale(1.08) rotate(1deg)}
+    .p-title{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .price{font-weight:800;color:var(--gold)}
+    .p-actions{display:flex;gap:8px;margin-top:12px;justify-content:space-between;align-items:center}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;color:var(--muted)}
+    /* lightbox */
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,4,6,0.8);z-index:90}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:90%;max-height:80%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,0.9)}
+    /* product modal & cart */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,4,6,0.6);z-index:100}
+    .modal.open{display:flex}
+    .modal-card{width:980px;max-width:95%;background:linear-gradient(180deg,#0b0d0f,#061014);border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 360px;gap:14px}
+    .modal-card img{width:100%;height:360px;object-fit:cover;border-radius:10px}
+    .cart-panel{position:fixed;right:20px;top:90px;width:360px;background:linear-gradient(180deg,#071014,#061014);border-radius:12px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,0.7);transform:translateX(120%);transition:transform .32s cubic-bezier(.2,.9,.3,1);z-index:95}
+    .cart-panel.open{transform:translateX(0)}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .ci-thumb{width:64px;height:64px;border-radius:8px;overflow:hidden}
+    .footer{margin-top:28px;padding:20px;text-align:center;color:var(--muted)}
+    /* about/contact */
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    .contact-form{display:flex;flex-direction:column;gap:10px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:10px;color:inherit}
+    /* responsive */
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr} .modal-card{grid-template-columns:1fr}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr} header{padding:10px}.wrap{padding:14px}}
+    /* micro animations */
+    .glow{box-shadow:0 10px 30px rgba(201,168,74,0.12);transition:box-shadow .25s}
+    .pulse{animation:pulse 3s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>Shamarian</h1>
+          <div style="font-size:12px;color:var(--muted)">Joyas • Relojes de oro • Diamantes • Anillos</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#about">Sobre nosotros</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn" id="openCartBtn">Carrito (<span id="cartCount">0</span>)</button>
+        <button class="btn-primary" id="buyNowHero">Comprar colección</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <div class="kicker">Colección Exclusiva</div>
+        <h2>Brillo que define momentos.<br><span style="color:var(--gold)">Shamarian</span> — piezas para toda la vida</h2>
+        <p>Descubre relojes en oro macizo, diamantes certificados, anillos con diseños exquisitos y piezas hechas con materiales nobles. Experiencia premium, envíos seguros y servicio personalizado.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" id="toProducts">Ver productos</button>
+          <button class="btn" id="heroExplore">Explorar colección</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <b>+500</b>
+            <div style="color:var(--muted)">Clientes felices</div>
+          </div>
+          <div class="stat">
+            <b>Certificado</b>
+            <div style="color:var(--muted)">Diamantes verificados</div>
+          </div>
+          <div class="stat">
+            <b>Entrega</b>
+            <div style="color:var(--muted)">En 48-72 hrs (nacional)</div>
+          </div>
+        </div>
+      </div>
+      <aside class="hero-right">
+        <div style="display:flex;width:100%;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">Pieza Destacada</div>
+          <div style="font-size:13px;color:var(--muted)">Edición Limitada</div>
+        </div>
+        <div class="featured-img" id="featuredImage" role="img" aria-label="Anillo destacado">
+          <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1000&q=60" alt="Anillo Aurora" style="width:90%;height:90%;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,0.6)"/>
+        </div>
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800">Anillo Aurora</div>
+            <div style="color:var(--muted);font-size:13px">Platino & diamante</div>
+          </div>
+          <div style="text-align:right">
+            <div class="price">$1,799</div>
+            <div style="margin-top:8px"><button class="btn-ghost" onclick="openProductModal(1)">Ver</button></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="productos" class="section">
+      <h2 style="margin:0 0 12px 0;font-family:Playfair Display">Colección</h2>
+      <div class="controls">
+        <input id="search" class="search" placeholder="Buscar por nombre o descripción..." />
+        <div class="filters" id="filterList">
+          <div class="chip active" data-cat="all">Todos</div>
+          <div class="chip" data-cat="relojes">Relojes de oro</div>
+          <div class="chip" data-cat="diamantes">Diamantes</div>
+          <div class="chip" data-cat="anillos">Anillos</div>
+          <div class="chip" data-cat="materiales">Materiales</div>
+        </div>
+      </div>
+
+      <div class="grid" id="productsGrid">
+        <!-- Items inyectados por JS -->
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <img id="lightboxImg" alt="imagen ampliada"/>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal" id="productModal">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div>
+          <img id="modalImg" src="" alt="producto" />
+          <div style="margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between">
+            <div>
+              <h3 id="modalTitle" style="margin:0"></h3>
+              <div id="modalCat" style="color:var(--muted);font-size:13px"></div>
+            </div>
+            <div style="text-align:right">
+              <div id="modalPrice" class="price"></div>
+            </div>
+          </div>
+          <p id="modalDesc" style="color:var(--muted);margin-top:10px"></p>
+        </div>
+        <aside style="border-left:1px solid rgba(255,255,255,0.03);padding-left:12px">
+          <div style="font-weight:800">Comprar</div>
+          <label style="margin-top:12px;display:block">Cantidad</label>
+          <input id="modalQty" type="number" min="1" value="1" style="width:100px"/>
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <button class="btn-primary" id="modalAdd">Agregar al carrito</button>
+            <button class="btn-ghost" id="modalBuy">Comprar ahora</button>
+          </div>
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">Pago simulado. Integración real disponible.</div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <aside class="cart-panel" id="cartPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-weight:800">Tu Carrito</div>
+        <button class="btn" id="closeCartBtn">Cerrar</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:800">Total: <span id="cartTotal">$0</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-ghost" id="clearCart">Vaciar</button>
+          <button class="btn-primary" id="checkoutBtn">Pagar</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ABOUT + CONTACT -->
+    <section id="about" class="section">
+      <h3 style="font-family:Playfair Display">Sobre Shamarian</h3>
+      <div class="about-grid" style="margin-top:12px">
+        <div>
+          <p style="color:var(--muted)">Shamarian une tradición y vanguardia. Nuestras piezas son diseñadas por artesanos con técnicas de precisión y se someten a estrictos controles de calidad. Diamantes certificados, relojes en oro macizo y creaciones hechas con materiales nobles.</p>
+          <ul style="color:var(--muted)">
+            <li>Certificación de gemas y materiales</li>
+            <li>Garantía y servicio postventa</li>
+            <li>Envíos seguros y embalaje premium</li>
+          </ul>
+        </div>
+        <div style="background:var(--glass);padding:14px;border-radius:12px">
+          <h4 style="margin:0 0 8px 0">Contacto rápido</h4>
+          <form id="contactForm" class="contact-form">
+            <input id="cname" placeholder="Tu nombre" required />
+            <input id="cemail" placeholder="Tu email" required type="email" />
+            <select id="csubject"><option>Consulta general</option><option>Comprar/Precios</option><option>Garantía</option></select>
+            <textarea id="cmessage" rows="4" placeholder="Mensaje"></textarea>
+            <div style="display:flex;gap:8px">
+              <button class="btn-primary" type="submit">Enviar</button>
+              <button class="btn-ghost" type="reset">Borrar</button>
+            </div>
+            <div id="contactStatus" style="color:var(--muted);font-size:13px;margin-top:8px"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; <span id="year"></span> Shamarian — Todos los derechos reservados.</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ----- Datos de productos -----
+    const products = [
+      {id:1,name:'Anillo Aurora',price:1799,cat:'anillos',desc:'Anillo de platino con diamante talla brillante.',img:'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1000&q=60'},
+      {id:2,name:'Reloj Oro Solaris',price:5499,cat:'relojes',desc:'Reloj en oro 18k con mecanismo automático.',img:'https://images.unsplash.com/photo-1543168472-5f64d5873f16?auto=format&fit=crop&w=1000&q=60'},
+      {id:3,name:'Diamante Luna',price:4999,cat:'diamantes',desc:'Diamante certificado 1.5ct, talla brillante.',img:'https://images.unsplash.com/photo-1533236892111-0f9f61c2d2c3?auto=format&fit=crop&w=1000&q=60'},
+      {id:4,name:'Pulsera Atelier',price:459,cat:'materiales',desc:'Pulsera artesanal en plata y cuero tratado.',img:'https://images.unsplash.com/photo-1556228453-0c2f7b9de0b7?auto=format&fit=crop&w=1000&q=60'},
+      {id:5,name:'Reloj Eclipse Oro',price:6999,cat:'relojes',desc:'Edición limitada con bisel engastado en diamantes.',img:'https://images.unsplash.com/photo-1518546305928-8a5b6d5d7c1f?auto=format&fit=crop&w=1000&q=60'},
+      {id:6,name:'Anillo Solace',price:1299,cat:'anillos',desc:'Anillo moderno con microdiamantes y diseño ergonómico.',img:'https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1000&q=60'},
+      {id:7,name:'Diamante Estrella',price:8999,cat:'diamantes',desc:'Diamante de alta pureza, certificado internacional.',img:'https://images.unsplash.com/photo-1581091870622-3f7a0c4b8f4f?auto=format&fit=crop&w=1000&q=60'},
+      {id:8,name:'Material Atelier (Set)',price:129,cat:'materiales',desc:'Set de materiales nobles para creación joyera.',img:'https://images.unsplash.com/photo-1520975927297-0d7c3d6d1b03?auto=format&fit=crop&w=1000&q=60'}
+    ];
+
+    // ----- Render productos -----
+    const grid = document.getElementById('productsGrid');
+    function renderProducts(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const el = document.createElement('div'); el.className='product';
+        el.innerHTML = `
+          <div class="p-thumb" onclick="openLightbox('${p.img}')"><img src="${p.img}" alt="${p.name}"></div>
+          <div class="p-title"><h3 style="margin:0">${p.name}</h3><div class="price">$${p.price}</div></div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">${p.desc}</div>
+          <div class="p-actions">
+            <div style="color:var(--muted);font-weight:700;text-transform:uppercase">${p.cat}</div>
+            <div>
+              <button class="btn-ghost" onclick="openProductModal(${p.id})">Ver</button>
+              <button class="btn" style="background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#071217;border-radius:10px;padding:8px 12px" onclick="addToCart(${p.id},1)">Comprar</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+    renderProducts(products);
+
+    // ----- Filtrado y búsqueda -----
+    const chips = document.querySelectorAll('.chip');
+    let activeCat = 'all';
+    chips.forEach(c=>{
+      c.addEventListener('click', ()=>{
+        chips.forEach(x=>x.classList.remove('active'));
+        c.classList.add('active');
+        activeCat = c.dataset.cat;
+        applyFilter();
+      });
+    });
+    document.getElementById('search').addEventListener('input', applyFilter);
+    function applyFilter(){
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const out = products.filter(p=>{
+        const matchCat = activeCat==='all' ? true : p.cat===activeCat;
+        const matchQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      renderProducts(out);
+    }
+
+    // ----- Lightbox -----
+    function openLightbox(src){
+      const lb = document.getElementById('lightbox');
+      const lbimg = document.getElementById('lightboxImg');
+      lbimg.src = src;
+      lb.classList.add('open');
+    }
+    function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+
+    // ----- Modal producto -----
+    const modal = document.getElementById('productModal');
+    let activeProduct = null;
+    function openProductModal(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      activeProduct = p;
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalPrice').textContent = '$' + p.price;
+      document.getElementById('modalCat').textContent = p.cat;
+      document.getElementById('modalQty').value = 1;
+      modal.classList.add('open');
+    }
+    document.getElementById('modalAdd').addEventListener('click', ()=>{
+      const qty = Number(document.getElementById('modalQty').value || 1);
+      addToCart(activeProduct.id, qty);
+      modal.classList.remove('open');
+      openCart();
+    });
+    document.getElementById('modalBuy').addEventListener('click', ()=>{
+      const qty = Number(document.getElementById('modalQty').value || 1);
+      addToCart(activeProduct.id, qty);
+      modal.classList.remove('open');
+      openCart();
+      document.getElementById('checkoutBtn').click();
+    });
+    modal.addEventListener('click',(e)=>{ if(e.target===modal) modal.classList.remove('open'); });
+
+    // ----- Carrito -----
+    let cart = JSON.parse(localStorage.getItem('shamarian_cart') || '[]');
+    const cartPanel = document.getElementById('cartPanel'), cartItemsEl = document.getElementById('cartItems'), cartCountEl = document.getElementById('cartCount'), cartTotalEl = document.getElementById('cartTotal');
+
+    function saveCart(){ localStorage.setItem('shamarian_cart', JSON.stringify(cart)); renderCart(); }
+    function renderCart(){
+      cartItemsEl.innerHTML = '';
+      if(cart.length===0){ cartItemsEl.innerHTML = '<div style="color:var(--muted);padding:12px">Tu carrito está vacío.</div>'; cartCountEl.textContent=0; cartTotalEl.textContent='$0'; return; }
+      let total = 0, count=0;
+      cart.forEach(item=>{
+        const p = products.find(x=>x.id===item.id);
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `
+          <div class="ci-thumb"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover"/></div>
+          <div style="flex:1"><div style="font-weight:700">${p.name}</div><div style="color:var(--muted);font-size:13px">$${p.price} x ${item.qty}</div></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn" onclick="changeQty(${p.id},1)">+</button>
+            <button class="btn" onclick="changeQty(${p.id},-1)">-</button>
+            <button class="btn" onclick="removeFromCart(${p.id})" style="margin-top:6px">x</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(div);
+        total += p.price * item.qty;
+        count += item.qty;
+      });
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = '$' + total.toFixed(2);
+    }
+    function addToCart(id, qty=1){
+      const found = cart.find(i=>i.id===id);
+      if(found) found.qty += qty; else cart.push({id, qty});
+      saveCart();
+      animateAdd();
+    }
+    function changeQty(id, delta){
+      const it = cart.find(i=>i.id===id); if(!it) return;
+      it.qty += delta;
+      if(it.qty <= 0) cart = cart.filter(x=>x.id!==id);
+      saveCart();
+    }
+    function removeFromCart(id){ cart = cart.filter(i=>i.id!==id); saveCart(); }
+    function clearCart(){ cart = []; saveCart(); }
+
+    // UI cart open/close
+    function openCart(){ cartPanel.classList.add('open'); }
+    function closeCart(){ cartPanel.classList.remove('open'); }
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('clearCart').addEventListener('click', ()=>{ if(confirm('Vaciar carrito?')) clearCart(); });
+    document.getElementById('checkoutBtn').addEventListener('click', ()=> {
+      if(cart.length===0){ alert('El carrito está vacío.'); return; }
+      const nombre = prompt('Ingresa tu nombre para la compra (simulada):');
+      if(!nombre) return;
+      const total = cart.reduce((s,i)=>{ const p = products.find(x=>x.id===i.id); return s + p.price * i.qty },0);
+      alert(`Gracias ${nombre}. Pago simulado por $${total.toFixed(2)} realizado. Recibirás un email (simulado).`);
+      clearCart(); closeCart();
+    });
+
+    // helper animation
+    function animateAdd(){
+      const hero = document.querySelector('.logo');
+      hero.classList.add('pulse');
+      setTimeout(()=>hero.classList.remove('pulse'),900);
+    }
+
+    // init
+    renderCart();
+
+    // quick navs
+    document.getElementById('toProducts').addEventListener('click', ()=>document.getElementById('productos').scrollIntoView({behavior:'smooth'}));
+    document.getElementById('heroExplore').addEventListener('click', ()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}));
+    document.getElementById('buyNowHero').addEventListener('click', ()=>{ document.getElementById('productos').scrollIntoView({behavior:'smooth'}); animateAdd(); });
+
+    // contact form (simulado)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const subj = document.getElementById('csubject').value;
+      const msg = document.getElementById('cmessage').value.trim();
+      if(!name || !email){ document.getElementById('contactStatus').textContent = 'Completa nombre y correo.'; return; }
+      document.getElementById('contactStatus').textContent = 'Enviando mensaje...';
+      // simulamos envío
+      setTimeout(()=> {
+        document.getElementById('contactStatus').textContent = 'Mensaje enviado. Te responderemos en 24 horas (simulado).';
+        document.getElementById('contactForm').reset();
+      },1000);
+    });
+
+    // close modals on esc
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ document.getElementById('productModal').classList.remove('open'); closeCart(); closeLightbox(); } });
+
+    // small enhancement: click outside to close cart when mobile touches
+    document.addEventListener('click', (e)=>{ if(!cartPanel.contains(e.target) && !document.getElementById('openCartBtn').contains(e.target) && cartPanel.classList.contains('open')){ /* do not auto close to avoid frustration */ } });
+
+    // prevent accidental text selection on double taps on mobile for better UX
+    document.addEventListener('touchstart', ()=>{}, {passive:true});
+
+  </script>
+</body>
+</html>
